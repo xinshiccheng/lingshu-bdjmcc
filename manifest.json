@@ -1,0 +1,27 @@
+{
+  "plugins": [
+    {
+      "id": "bdjmcc",
+      "name": "北斗影院",
+      "version": "1.0.0",
+      "author": "lingshu-user",
+      "description": "北斗影院片库：聚合连续剧、电影、动漫、综艺，支持分类浏览、片名搜索、剧集详情与正版平台观看入口。",
+      "sourceUrl": "http://www.bdjmcc.com/",
+      "categories": [
+        "video"
+      ],
+      "tags": [
+        "影视",
+        "电影",
+        "剧集",
+        "动漫",
+        "综艺"
+      ],
+      "languages": [
+        "zh-Hans"
+      ],
+      "contentRating": "suggestive",
+      "minRuntimeVersion": "1.7.0"
+    }
+  ]
+}
