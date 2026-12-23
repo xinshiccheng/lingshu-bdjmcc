@@ -13,7 +13,6 @@
 | --- | --- |
 | `bdjmcc.plugin.js` | 插件本体（单文件，自包含） |
 | `manifest.json` | 仓库索引，App「添加仓库」时读取 |
-| `_fixtures/` | 合成页面快照，仅用于本地回归解析逻辑 |
 
 ## 已实现的能力
 
@@ -57,11 +56,6 @@ cd lingshu-bdjmcc
 lingshu test bdjmcc --dir .
 lingshu manifest --check bdjmcc --dir .
 
-# 合成页面回归（不依赖源站）
-lingshu run bdjmcc list --dir . --fixture _fixtures/list.html
-lingshu run bdjmcc detail "http://www.bdjmcc.com/v/A0TEST1.html" --dir . --fixture _fixtures/detail.html
-lingshu run bdjmcc play "http://www.bdjmcc.com/p/A0TEST1/1/1.html" --dir . --fixture _fixtures/play.html
-
 # 在线（需能访问源站）
 lingshu run bdjmcc list --dir .
 lingshu run bdjmcc search "嫁金钗" --dir .
@@ -70,7 +64,7 @@ lingshu run bdjmcc detail "http://www.bdjmcc.com/v/A0KVX8Y07cgji.html" --dir .
 
 ## 已知限制
 
-- **作者侧未能在线回归**：编写时源站对机房/海外出口 IP 全路径返回 `HTTP 503`（Envoy `upstream connect error`），只能按站点已知 URL 形态与通用影视站结构编写，并用合成页面验证解析。国内家宽/移动网络可正常打开，若你的网络下有条目解析不到，请把页面「查看源代码」片段发来，按真实 class 补锚点。
+- **作者侧未能在线回归**：编写时源站对机房/海外出口 IP 全路径返回 `HTTP 503`（Envoy `upstream connect error`），只能按站点已知 URL 形态与通用影视站结构编写，并用合成页面验证解析逻辑。国内家宽/移动网络可正常打开；若你的网络下有条目解析不到，请把页面「查看源代码」片段发来，按真实 class 补锚点。
 - 播放页多数只有「百度视频 / 优酷 / 爱奇艺 / 腾讯视频」正版平台外链，站内不一定有 m3u8。插件只在页面里确实出现 m3u8/mp4 时才返回播放地址，否则提示改用浏览器打开正版入口。
 - 分类 id（`A051pCM47kBg2` 等）来自站点导航，站点改版后可能变化；变化时只需改插件顶部 `KIND_PATH`。
 - 数据与版权归北斗影院及对应内容方所有，插件只做页面数据整理，不缓存、不转存任何视频。
